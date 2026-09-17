@@ -88,7 +88,7 @@ npm test
 npm run build
 ```
 
-The tests cover timestamp parsing, sorting, independent-series alignment, duplicate handling, invalid input, tooltip order, value formatting, and missing values.
+The tests cover timestamp parsing (including years `0000…0099`), sorting, independent-series alignment, duplicate handling, invalid input, zero-valued bars, tooltip order, value formatting, and missing values.
 
 The demo was also checked in a browser at `800×529` and `390px` wide for tooltip placement, hover synchronization, mouse leave, resize behavior, and horizontal overflow.
 

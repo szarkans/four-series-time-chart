@@ -24,8 +24,12 @@ function validateCalendarParts(
   month: number,
   day: number,
   source: string,
-): void {
-  const date = new Date(Date.UTC(year, month - 1, day));
+): number {
+  // Date.UTC treats years 0..99 as 1900..1999. setUTCFullYear preserves the
+  // four-digit ISO year supplied by the caller, including 0000..0099.
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  date.setUTCHours(0, 0, 0, 0);
   if (
     date.getUTCFullYear() !== year ||
     date.getUTCMonth() !== month - 1 ||
@@ -33,6 +37,8 @@ function validateCalendarParts(
   ) {
     throw new TypeError(`Invalid calendar date: ${source}`);
   }
+
+  return date.getTime();
 }
 
 export function toTimestamp(time: string | number): number {
@@ -51,8 +57,7 @@ export function toTimestamp(time: string | number): number {
     const year = Number(yearText);
     const month = Number(monthText);
     const day = Number(dayText);
-    const timestamp = Date.UTC(year, month - 1, day);
-    validateCalendarParts(year, month, day, time);
+    const timestamp = validateCalendarParts(year, month, day, time);
 
     return timestamp;
   }

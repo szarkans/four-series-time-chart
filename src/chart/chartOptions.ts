@@ -185,7 +185,6 @@ export function buildChartOption(series: FourSeries): EChartsOption {
     yAxisIndex: 1,
     data: dataFor('bar'),
     barWidth: 32,
-    barMinHeight: 3,
     itemStyle: {
       color: SERIES_COLORS.bar,
       borderRadius: [6, 6, 0, 0],

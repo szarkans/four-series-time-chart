@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { FourSeries } from './types';
 import { normalizeSeries, toTimestamp } from './normalizeSeries';
-import { buildTooltipHtml } from './chartOptions';
+import { buildChartOption, buildTooltipHtml } from './chartOptions';
 
 function makeSeries(overrides?: Partial<FourSeries>): FourSeries {
   const base: FourSeries = {
@@ -81,6 +81,49 @@ describe('normalizeSeries', () => {
     expect(toTimestamp('2026-06-10T12:30:00+03:00')).toBe(
       Date.parse('2026-06-10T12:30:00+03:00'),
     );
+  });
+
+  it('preserves ISO years from 0000 through 0099', () => {
+    for (let year = 0; year <= 99; year += 1) {
+      const yyyy = String(year).padStart(4, '0');
+      expect(toTimestamp(`${yyyy}-03-01`)).toBe(
+        Date.parse(`${yyyy}-03-01T00:00:00Z`),
+      );
+      expect(toTimestamp(`${yyyy}-03-01T12:34:56+03:00`)).toBe(
+        Date.parse(`${yyyy}-03-01T12:34:56+03:00`),
+      );
+    }
+
+    expect(toTimestamp('0000-02-29')).toBe(Date.parse('0000-02-29T00:00:00Z'));
+    expect(() => toTimestamp('0000-02-30')).toThrow('Invalid calendar date');
+    expect(() => toTimestamp('0001-02-29')).toThrow('Invalid calendar date');
+    expect(() => toTimestamp('0099-02-29T00:00:00Z')).toThrow(
+      'Invalid calendar date',
+    );
+  });
+});
+
+describe('buildChartOption', () => {
+  it('does not turn zero bar values into visible minimum-height bars', () => {
+    const option = buildChartOption(
+      makeSeries({
+        bar: {
+          name: 'CPA',
+          domain: [0, 100],
+          data: [{ time: '2026-06-10', value: 0 }],
+        },
+      }),
+    );
+    const chartSeries = option.series as Array<{
+      id?: string;
+      data?: unknown;
+      barMinHeight?: number;
+    }>;
+    const bar = chartSeries.find((item) => item.id === 'bar');
+
+    expect(bar).toBeDefined();
+    expect(bar?.data).toEqual([[toTimestamp('2026-06-10'), 0]]);
+    expect(bar?.barMinHeight ?? 0).toBe(0);
   });
 });
 

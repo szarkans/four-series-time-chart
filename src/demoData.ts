@@ -86,7 +86,7 @@ export const edgeCaseSeries: FourSeries = {
     name: 'Bar sample',
     fractionDigits: 0,
     data: [
-      { time: '2026-01-02', value: 4 },
+      { time: '2026-01-02', value: 0 },
       { time: '2026-01-04', value: 9 },
     ],
   },
