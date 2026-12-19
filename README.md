@@ -93,3 +93,7 @@ The tests cover timestamp parsing (including years `0000…0099`), sorting, inde
 The demo was also checked in a browser at `800×529` and `390px` wide for tooltip placement, hover synchronization, mouse leave, resize behavior, and horizontal overflow.
 
 Append `?fixture=edge` to the local URL to open the uneven-data fixture used for the second browser check. It has unsorted and missing timestamps, a `null` gap, negative values, and unrelated value ranges.
+
+## License
+
+Original project material is licensed under [MITNC-1.0](LICENSE), a source-available license.
